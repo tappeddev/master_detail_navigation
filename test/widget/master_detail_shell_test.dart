@@ -12,7 +12,7 @@ const _shellRouteName = 'ShellPage';
 const _masterRouteName = 'MasterPage';
 const _detailRouteName = 'DetailPage';
 
-final _detailContentKey = GlobalKey();
+const _detailContentKey = Key('detail-content');
 
 final _shellPage = PageInfo.builder(
   _shellRouteName,
@@ -85,6 +85,23 @@ void main() {
     await tester.pumpAndSettle();
 
     spotText('Detail Page', exact: true).existsOnce();
+  });
+
+  testWidgets('handles synchronous detail pushes before route attachment', (
+    tester,
+  ) async {
+    final router = _createRouter();
+    await tester.pumpWidget(_buildApp(router));
+    await tester.pumpAndSettle();
+
+    final openDetailsButton = tester.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, 'Open Detail'),
+    );
+    openDetailsButton.onPressed!();
+    openDetailsButton.onPressed!();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('detail layout responds to resize', (tester) async {

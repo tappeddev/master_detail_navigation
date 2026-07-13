@@ -100,22 +100,22 @@ class _DetailPageRoute<T> extends PageRouteBuilder<T>
 
   @override
   Duration get transitionDuration {
-    final defaultDuration = super.transitionDuration;
-
     final context = navigator?.context;
-    if (context == null) return defaultDuration;
+    // Observers can read the duration before this route is attached. The
+    // Material mixin force-unwraps navigator, so use its fallback until then.
+    if (context == null) return const Duration(milliseconds: 300);
 
-    return _transitionDuration?.call(context) ?? defaultDuration;
+    return _transitionDuration?.call(context) ?? super.transitionDuration;
   }
 
   @override
   Duration get reverseTransitionDuration {
-    final defaultDuration = super.reverseTransitionDuration;
-
     final context = navigator?.context;
-    if (context == null) return defaultDuration;
+    // A route can also be detached before observers finish processing a pop.
+    if (context == null) return const Duration(milliseconds: 300);
 
-    return _reverseTransitionDuration?.call(context) ?? defaultDuration;
+    return _reverseTransitionDuration?.call(context) ??
+        super.reverseTransitionDuration;
   }
 
   @override
