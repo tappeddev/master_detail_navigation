@@ -1,5 +1,6 @@
 name: master_detail_navigation
 description: A master detail package for auto_route
+version: 1.0.5
 
 environment:
   sdk: ^3.8.1
