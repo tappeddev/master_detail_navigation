@@ -240,6 +240,7 @@ class _MasterDetailShellState extends State<MasterDetailShell>
         inheritNavigatorObservers: true,
         routes: widget.routesBuilder!,
         navigatorObservers: navigatorObservers,
+        placeholder: _buildRouterPlaceholder,
       );
     }
 
@@ -247,8 +248,17 @@ class _MasterDetailShellState extends State<MasterDetailShell>
       key: _navigatorKey,
       inheritNavigatorObservers: true,
       navigatorObservers: navigatorObservers,
+      placeholder: _buildRouterPlaceholder,
     );
   }
+
+  /// While the router has no entries yet, auto_route renders an opaque
+  /// `Container(color: scaffoldBackgroundColor)`. It would cover the
+  /// [MasterDetailShell.detailPlaceholder] below the router. On web it also
+  /// breaks repainting above platform views (e.g. a map), the content area
+  /// stays empty.
+  Widget _buildRouterPlaceholder(BuildContext context) =>
+      const SizedBox.shrink();
 
   void _setDetailsVisible(bool value) {
     if (!mounted) return;
