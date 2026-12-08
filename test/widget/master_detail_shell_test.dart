@@ -212,6 +212,26 @@ void main() {
 
     expect(data.detailWidth, moreOrLessEquals(0));
   });
+
+  testWidgets('inner router has a transparent placeholder', (tester) async {
+    final router = _createRouter();
+    await tester.pumpWidget(_buildApp(router));
+    await tester.pumpAndSettle();
+
+    final innerRouter = tester.widget<AutoRouter>(
+      find.descendant(
+        of: find.byType(MasterDetailShell),
+        matching: find.byType(AutoRouter),
+      ),
+    );
+    final placeholder = innerRouter.placeholder!(
+      tester.element(find.byType(MasterDetailShell)),
+    );
+
+    expect(placeholder, isA<SizedBox>());
+    expect((placeholder as SizedBox).width, 0);
+    expect(placeholder.height, 0);
+  });
 }
 
 class _ShellPage extends StatelessWidget {
